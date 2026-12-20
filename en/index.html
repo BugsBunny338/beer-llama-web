@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="alternate" hreflang="cs" href="https://bugsbunny338.github.io/beer-llama-web/">
+<link rel="alternate" hreflang="en" href="https://bugsbunny338.github.io/beer-llama-web/en/">
+<meta name="color-scheme" content="light dark">
+<title>Beer Llama: Drink Counter</title>
+<meta name="description" content="Your pub tab in tally marks. Free, no ads, no tracking, no sign-up. For iPhone; Android coming soon.">
+<style>
+  :root { --accent: #9A5B00; --ink: #1c1c1e; --muted: #6b6b70; --bg: #ffffff; --card: #f6f2ea; --line: #ece7dc; }
+  @media (prefers-color-scheme: dark) {
+    :root { --accent: #F5B83D; --ink: #f2f2f7; --muted: #a1a1a8; --bg: #1c1c1e; --card: #2a2620; --line: #3a352c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: var(--bg); }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+  /* Language switch: plain links, no redirect by browser language. */
+  .langswitch { text-align: right; font-size: 14px; letter-spacing: .06em; margin: -12px 0 0; }
+  .langswitch a, .langswitch span { padding: 2px 4px; }
+  .langswitch span[aria-current] { font-weight: 700; }
+  .langswitch a { color: var(--muted); text-decoration: none; }
+  .langswitch a:hover, .langswitch a:focus-visible { color: var(--ink); text-decoration: underline; }
+  header { text-align: center; padding: 28px 0 8px; }
+  .logo { width: 112px; height: 112px; border-radius: 25px; overflow: hidden; display: inline-block;
+          box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+  /* Dark mode: the icon's dark square is the page colour, so outline it as macOS does for dark icons. */
+  @media (prefers-color-scheme: dark) {
+    .logo { box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 8px 24px rgba(0,0,0,.55); }
+  }
+  .logo svg { width: 100%; height: 100%; display: block; }
+  h1 { font-size: 34px; line-height: 1.25; margin: 16px 0 4px; }
+  .tag { color: var(--muted); margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 36px 0 8px; }
+  a { color: var(--accent); }
+  ul.why { list-style: none; padding-left: 0; margin: 12px 0; }
+  ul.why li { padding-left: 26px; position: relative; margin-bottom: 6px; }
+  ul.why li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+  footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 48px; }
+  .store { margin: 16px 0 12px; }
+  .store a, .store .soon { display: inline-block; position: relative; margin: 4px 5px; vertical-align: middle; }
+  .store img { height: 48px; width: auto; vertical-align: middle; display: block; }
+  /* Not on Google Play yet: the official badge, greyed out, not a link; "coming soon" on hover/focus/tap. */
+  .store .soon { cursor: default; border-radius: 8px; outline-offset: 3px; }
+  .store .soon img { filter: grayscale(1); opacity: .4; }
+  .store .soon::after { content: attr(data-soon); position: absolute; inset: 0; display: flex;
+                        align-items: center; justify-content: center; border-radius: 8px;
+                        background: var(--bg); border: 1px solid var(--muted); color: var(--ink);
+                        font-size: 15px; font-weight: 600; opacity: 0; transition: opacity .15s; }
+  /* :focus-visible (keyboard) rather than :focus, so a mouse click doesn't leave the label stuck. */
+  .store .soon:hover::after, .store .soon:focus-visible::after { opacity: 1; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 32px 0 8px; }
+  .shots img { width: 100%; height: auto; display: block; border-radius: 14px;
+               box-shadow: 0 4px 16px rgba(0,0,0,.14); }
+  @media (max-width: 480px) { .shots { gap: 8px; } .shots img { border-radius: 10px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="langswitch" aria-label="Language"><a href="../" hreflang="cs" lang="cs">CS</a> · <span aria-current="page">EN</span></nav>
+
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+        <rect width="1024" height="1024" fill="#1C1C1E"/>
+        <g transform="translate(-56 0)">
+          <g transform="translate(420 86) rotate(-14)"><path d="M0 300C-44 190-48 80-12 8c14-24 42-18 47 10 18 96 18 190 13 282z" fill="#FFF8E7" stroke="#1C1C1E" stroke-width="20" stroke-linejoin="round"/><path d="M8 230c-16-56-18-124-3-180" fill="none" stroke="#E8B97A" stroke-width="26" stroke-linecap="round"/></g>
+          <g transform="translate(596 76) rotate(12)"><path d="M0 300C-44 190-48 80-12 8c14-24 42-18 47 10 18 96 18 190 13 282z" fill="#FFF8E7" stroke="#1C1C1E" stroke-width="20" stroke-linejoin="round"/><path d="M8 230c-16-56-18-124-3-180" fill="none" stroke="#E8B97A" stroke-width="26" stroke-linecap="round"/></g>
+          <path d="M752 486h44a120 120 0 0 1 0 240h-44" fill="none" stroke="#F5B83D" stroke-width="64"/>
+          <rect x="276" y="400" width="476" height="500" rx="64" fill="#F5B83D"/>
+          <g stroke="#FFF8E7" stroke-opacity="0.4" stroke-width="26" stroke-linecap="round"><path d="M376 540v280M476 540v280M576 540v280M672 540v280"/></g>
+          <g fill="#FFF8E7"><circle cx="318" cy="402" r="74"/><circle cx="420" cy="352" r="96"/><circle cx="546" cy="342" r="100"/><circle cx="658" cy="374" r="84"/><circle cx="712" cy="418" r="52"/></g>
+          <g fill="#1C1C1E"><ellipse cx="470" cy="404" rx="20" ry="26"/><ellipse cx="584" cy="400" rx="20" ry="26"/></g>
+          <g fill="#FFFFFF"><circle cx="477" cy="394" r="7"/><circle cx="591" cy="390" r="7"/></g>
+        </g>
+      </svg>
+    </div>
+    <h1>Beer Llama: Drink Counter</h1>
+    <p class="tag">Your pub tab in tally marks · iPhone, Android coming soon</p>
+    <p class="store"><a href="https://apps.apple.com/app/beer-llama/id6826888863"><img src="../img/app-store-en.svg" alt="Download on the App Store" height="48"></a><span class="soon" tabindex="0" data-soon="Coming soon" title="Coming soon to Google Play"><img src="../img/google-play-en.png" alt="Google Play – coming soon" height="48"></span></p>
+  </header>
+
+  <p>In a Czech pub the whole table shares one paper slip, and the waiter adds a stroke for every beer.
+     At the end of the night comes “together or separately?”, and nobody remembers what they had.
+     Beer Llama keeps your own strokes: tap when your drink arrives, and you know exactly what to tell
+     the waiter. Add a beer from the Lock Screen, the Dynamic Island or a widget; the app recognises the
+     pub and adds up its prices.</p>
+
+  <div class="shots">
+    <img src="../img/screens/en-01-tally.jpg" width="640" height="1391" alt="Your pub tab in tally marks: seven pints at Joe's Tavern">
+    <img src="../img/screens/en-02-lock-screen.jpg" width="640" height="1391" alt="Add a beer straight from the Lock Screen">
+    <img src="../img/screens/en-03-together-or-separately.jpg" width="640" height="1391" alt="Together or separately? You know what to say">
+  </div>
+
+  <h2>Privacy first</h2>
+  <ul class="why">
+    <li><strong>No ads, no tracking, no sign-up.</strong> Free, with no paywall after the third beer.</li>
+    <li><strong>Your data stays yours</strong> — on your phone and in your own iCloud or Android backup.
+        Your location never reaches us.</li>
+  </ul>
+
+  <h2>Support and privacy</h2>
+  <p><a href="../#english">Questions and answers, in English →</a></p>
+  <p><a href="../privacy.html#english">Privacy Policy →</a></p>
+  <p>Questions, bugs, ideas: <a href="mailto:jiri.zajic@mensa.cz">jiri.zajic@mensa.cz</a></p>
+
+  <footer>Beer Llama · made in Czechia</footer>
+</div>
+</body>
+</html>

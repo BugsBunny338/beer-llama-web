@@ -55,10 +55,17 @@
                         font-size: 15px; font-weight: 600; opacity: 0; transition: opacity .15s; }
   /* :focus-visible (keyboard) rather than :focus, so a mouse click doesn't leave the label stuck. */
   .store .soon:hover::after, .store .soon:focus-visible::after { opacity: 1; }
+  /* Language switch: plain links, no redirect by browser language. */
+  .langswitch { text-align: right; font-size: 14px; letter-spacing: .06em; margin: -12px 0 0; }
+  .langswitch a, .langswitch span { padding: 2px 4px; }
+  .langswitch span[aria-current] { font-weight: 700; }
+  .langswitch a { color: var(--muted); text-decoration: none; }
+  .langswitch a:hover, .langswitch a:focus-visible { color: var(--ink); text-decoration: underline; }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="langswitch" aria-label="Jazyk / Language"><span aria-current="page">CS</span> · <a href="en/" hreflang="en" lang="en">EN</a></nav>
   <header>
     <div class="logo" aria-hidden="true">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
@@ -130,7 +137,7 @@
 
   <hr>
 
-  <p class="lang">English</p>
+  <p class="lang" id="english">English</p>
   <p class="store"><a href="https://apps.apple.com/app/beer-llama/id6826888863"><img src="img/app-store-en.svg" alt="Download on the App Store" height="48"></a><span class="soon" tabindex="0" data-soon="Coming soon" title="Coming soon to Google Play"><img src="img/google-play-en.png" alt="Google Play – coming soon" height="48"></span></p>
   <h2>What it is</h2>
   <p>In a Czech pub the whole table shares one paper slip, and the waiter adds a stroke for every beer.
