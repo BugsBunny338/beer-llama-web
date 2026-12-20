@@ -61,6 +61,10 @@
   .langswitch span[aria-current] { font-weight: 700; }
   .langswitch a { color: var(--muted); text-decoration: none; }
   .langswitch a:hover, .langswitch a:focus-visible { color: var(--ink); text-decoration: underline; }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 32px 0 8px; }
+  .shots img { width: 100%; height: auto; display: block; border-radius: 14px;
+               box-shadow: 0 4px 16px rgba(0,0,0,.14); }
+  @media (max-width: 480px) { .shots { gap: 8px; } .shots img { border-radius: 10px; } }
 </style>
 </head>
 <body>
@@ -87,6 +91,12 @@
     <p class="store"><a href="https://apps.apple.com/cz/app/beer-llama/id6826888863"><img src="img/app-store-cs.svg" alt="Stáhnout v App Store" height="48"></a><span class="soon" tabindex="0" data-soon="Připravujeme" title="Na Google Play připravujeme"><img src="img/google-play-cs.png" alt="Google Play – připravujeme" height="48"></span></p>
     <span class="pill"><a href="#kontakt">Podpora</a> / <a href="#contact">Support</a></span>
   </header>
+
+  <div class="shots">
+    <img src="img/screens/cs-01-tally.jpg" width="640" height="1391" alt="Čárky z lístku v telefonu: sedm velkých piv U Zlatého lva">
+    <img src="img/screens/cs-02-lock-screen.jpg" width="640" height="1391" alt="Čárka rovnou ze zamčené obrazovky">
+    <img src="img/screens/cs-03-together-or-separately.jpg" width="640" height="1391" alt="„Dohromady, nebo zvlášť?“ Víš přesně, co říct.">
+  </div>
 
   <h2>Co to je</h2>
   <p>Celý stůl má jeden papírový lístek a číšník na něj dělá čárky. Na konci večera přijde otázka
