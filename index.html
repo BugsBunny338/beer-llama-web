@@ -44,17 +44,8 @@
   .lang { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; margin-top: 40px; }
   hr { border: none; border-top: 1px solid var(--line); margin: 40px 0; }
   .store { margin: 16px 0 12px; }
-  .store a, .store .soon { display: inline-block; position: relative; margin: 4px 5px; vertical-align: middle; }
+  .store a { display: inline-block; position: relative; margin: 4px 5px; vertical-align: middle; }
   .store img { height: 48px; width: auto; vertical-align: middle; display: block; }
-  /* Not on Google Play yet: the official badge, greyed out, not a link; "coming soon" on hover/focus/tap. */
-  .store .soon { cursor: default; border-radius: 8px; outline-offset: 3px; }
-  .store .soon img { filter: grayscale(1); opacity: .4; }
-  .store .soon::after { content: attr(data-soon); position: absolute; inset: 0; display: flex;
-                        align-items: center; justify-content: center; border-radius: 8px;
-                        background: var(--bg); border: 1px solid var(--muted); color: var(--ink);
-                        font-size: 15px; font-weight: 600; opacity: 0; transition: opacity .15s; }
-  /* :focus-visible (keyboard) rather than :focus, so a mouse click doesn't leave the label stuck. */
-  .store .soon:hover::after, .store .soon:focus-visible::after { opacity: 1; }
   /* Language switch: plain links, no redirect by browser language. */
   .langswitch { text-align: right; font-size: 14px; letter-spacing: .06em; margin: -12px 0 0; }
   .langswitch a, .langswitch span { padding: 2px 4px; }
@@ -88,7 +79,7 @@
     </div>
     <h1>Beer Llama</h1>
     <p class="tag">Počítadlo piv – čárky z lístku · Beer counter for your pub tab</p>
-    <p class="store"><a href="https://apps.apple.com/cz/app/beer-llama/id6826888863"><img src="img/app-store-cs.svg" alt="Stáhnout v App Store" height="48"></a><span class="soon" tabindex="0" data-soon="Připravujeme" title="Na Google Play připravujeme"><img src="img/google-play-cs.png" alt="Google Play – připravujeme" height="48"></span></p>
+    <p class="store"><a href="https://apps.apple.com/cz/app/beer-llama/id6826888863"><img src="img/app-store-cs.svg" alt="Stáhnout v App Store" height="48"></a><a href="https://play.google.com/store/apps/details?id=cz.flipcom.beerllama&amp;hl=cs"><img src="img/google-play-cs.png" alt="Stáhnout na Google Play" height="48"></a></p>
     <span class="pill"><a href="#kontakt">Podpora</a> / <a href="#contact">Support</a></span>
   </header>
 
@@ -148,7 +139,7 @@
   <hr>
 
   <p class="lang" id="english">English</p>
-  <p class="store"><a href="https://apps.apple.com/app/beer-llama/id6826888863"><img src="img/app-store-en.svg" alt="Download on the App Store" height="48"></a><span class="soon" tabindex="0" data-soon="Coming soon" title="Coming soon to Google Play"><img src="img/google-play-en.png" alt="Google Play – coming soon" height="48"></span></p>
+  <p class="store"><a href="https://apps.apple.com/app/beer-llama/id6826888863"><img src="img/app-store-en.svg" alt="Download on the App Store" height="48"></a><a href="https://play.google.com/store/apps/details?id=cz.flipcom.beerllama&amp;hl=en"><img src="img/google-play-en.png" alt="Get it on Google Play" height="48"></a></p>
   <h2>What it is</h2>
   <p>In a Czech pub the whole table shares one paper slip, and the waiter adds a stroke for every beer.
      At the end of the night comes the question “together or separately?” – and nobody remembers what

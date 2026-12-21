@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="en" href="https://bugsbunny338.github.io/beer-llama-web/en/">
 <meta name="color-scheme" content="light dark">
 <title>Beer Llama: Drink Counter</title>
-<meta name="description" content="Your pub tab in tally marks. Free, no ads, no tracking, no sign-up. For iPhone; Android coming soon.">
+<meta name="description" content="Your pub tab in tally marks. Free, no ads, no tracking, no sign-up. For iPhone and Android.">
 <style>
   :root { --accent: #9A5B00; --ink: #1c1c1e; --muted: #6b6b70; --bg: #ffffff; --card: #f6f2ea; --line: #ece7dc; }
   @media (prefers-color-scheme: dark) {
@@ -43,17 +43,8 @@
   ul.why li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
   footer { color: var(--muted); font-size: 14px; text-align: center; margin-top: 48px; }
   .store { margin: 16px 0 12px; }
-  .store a, .store .soon { display: inline-block; position: relative; margin: 4px 5px; vertical-align: middle; }
+  .store a { display: inline-block; position: relative; margin: 4px 5px; vertical-align: middle; }
   .store img { height: 48px; width: auto; vertical-align: middle; display: block; }
-  /* Not on Google Play yet: the official badge, greyed out, not a link; "coming soon" on hover/focus/tap. */
-  .store .soon { cursor: default; border-radius: 8px; outline-offset: 3px; }
-  .store .soon img { filter: grayscale(1); opacity: .4; }
-  .store .soon::after { content: attr(data-soon); position: absolute; inset: 0; display: flex;
-                        align-items: center; justify-content: center; border-radius: 8px;
-                        background: var(--bg); border: 1px solid var(--muted); color: var(--ink);
-                        font-size: 15px; font-weight: 600; opacity: 0; transition: opacity .15s; }
-  /* :focus-visible (keyboard) rather than :focus, so a mouse click doesn't leave the label stuck. */
-  .store .soon:hover::after, .store .soon:focus-visible::after { opacity: 1; }
   .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 32px 0 8px; }
   .shots img { width: 100%; height: auto; display: block; border-radius: 14px;
                box-shadow: 0 4px 16px rgba(0,0,0,.14); }
@@ -86,8 +77,8 @@
       </svg>
     </div>
     <h1>Beer Llama: Drink Counter</h1>
-    <p class="tag">Your pub tab in tally marks · iPhone, Android coming soon</p>
-    <p class="store"><a href="https://apps.apple.com/app/beer-llama/id6826888863"><img src="../img/app-store-en.svg" alt="Download on the App Store" height="48"></a><span class="soon" tabindex="0" data-soon="Coming soon" title="Coming soon to Google Play"><img src="../img/google-play-en.png" alt="Google Play – coming soon" height="48"></span></p>
+    <p class="tag">Your pub tab in tally marks · iPhone and Android</p>
+    <p class="store"><a href="https://apps.apple.com/app/beer-llama/id6826888863"><img src="../img/app-store-en.svg" alt="Download on the App Store" height="48"></a><a href="https://play.google.com/store/apps/details?id=cz.flipcom.beerllama&amp;hl=en"><img src="../img/google-play-en.png" alt="Get it on Google Play" height="48"></a></p>
     <span class="pill"><a href="#support">Support</a></span>
   </header>
 
